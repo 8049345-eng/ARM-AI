@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARM — Your AI, Without Limits</title>
+<style>
+:root{--bg:#080a12;--panel:#101421;--panel2:#151b2c;--line:#252d43;--text:#edf1ff;--muted:#8993ad;--purple:#8b5cf6;--blue:#38bdf8;--glow:0 0 30px #7048ef25}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% -10%,#25306a55,transparent 42%),radial-gradient(ellipse at 0% 100%,#542b8540,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;height:100vh;overflow:hidden}
+.app{display:flex;height:100vh}.sidebar{width:270px;background:#0b0e18eF;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 7px 18px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 24px #8b5cf655}.brand strong{font-size:19px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.newchat{border:1px solid #7654d9;background:linear-gradient(110deg,#7145d9,#2566a8);color:white;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;box-shadow:var(--glow)}button{font:inherit}.side-label{font-size:10px;color:#65708d;letter-spacing:1.8px;font-weight:800;padding:0 8px;margin-bottom:-10px}.providers{display:grid;gap:7px}.provider{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#b9c2d9;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#56617a}.provider.active{background:#1b2140;color:#fff;border:1px solid #4d4384}.provider.active .dot{background:#9c7bff;box-shadow:0 0 10px #9c7bff}.provider em{margin-left:auto;font-style:normal;font-size:10px;color:#75809a}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}.status{display:flex;align-items:center;gap:8px;margin:0 6px 10px}.green{width:7px;height:7px;border-radius:50%;background:#35d69a;box-shadow:0 0 10px #35d69a}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:68px;border-bottom:1px solid #222a3d;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#090d18a8;backdrop-filter:blur(16px)}.top-title{font-weight:700;letter-spacing:.3px}.top-title span{color:var(--muted);font-weight:400;margin-left:8px;font-size:12px}.model{border:1px solid var(--line);background:#121829;color:#cbd5ef;border-radius:20px;padding:8px 13px;font-size:12px}
+.workspace{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:34px 22px 20px}.welcome{width:min(780px,100%);margin:auto 0 25px;text-align:center}.orb{width:76px;height:76px;border-radius:25px;margin:0 auto 20px;background:linear-gradient(135deg,#8b5cf6,#287fc7);display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 0 55px #7955e866, inset 0 1px #ffffff55}.welcome h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-1.2px}.gradient{background:linear-gradient(90deg,#b69aff,#62c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);margin:0 auto;max-width:520px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:25px auto 0;max-width:650px}.suggestion{background:#111727;border:1px solid #28334d;border-radius:13px;padding:13px;text-align:left;color:#cdd5e9;cursor:pointer;transition:.2s}.suggestion:hover{border-color:#8264dd;transform:translateY(-2px);background:#171d32}.suggestion b{display:block;font-size:13px;margin-bottom:3px;color:#f0f2ff}.suggestion small{color:#8993ad;font-size:11px}
+.chatlog{width:min(820px,100%);display:flex;flex-direction:column;gap:15px;margin:0 auto}.message{max-width:85%;padding:13px 16px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:linear-gradient(120deg,#6245b8,#285f9d);border:1px solid #8b73e055}.message.assistant{align-self:flex-start;background:#141b2b;border:1px solid #2a3550;color:#e5eaff}.message .who{font-size:10px;color:#aeb9d5;letter-spacing:1px;margin-bottom:5px;font-weight:800}
+.composer-wrap{width:min(820px,calc(100% - 44px));margin:0 auto 18px}.composer{display:flex;align-items:flex-end;gap:10px;padding:10px;background:#111727;border:1px solid #35415e;border-radius:17px;box-shadow:0 12px 40px #0006,0 0 24px #6550b31a}.composer:focus-within{border-color:#8b6be0}.composer textarea{flex:1;resize:none;max-height:150px;min-height:42px;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:10px 8px}.composer textarea::placeholder{color:#727f9c}.send{height:42px;width:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#2789c9);color:white;font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:default}.hint{text-align:center;color:#64708b;font-size:10px;margin-top:9px}.mobile-menu{display:none;background:none;color:white;border:0;font-size:22px}
+@media(max-width:760px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-100%);transition:.25s;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 15px}.workspace{padding:22px 14px}.suggestions{grid-template-columns:1fr}.composer-wrap{width:calc(100% - 24px)}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">A</div><div><strong>ARM</strong><small>ARAB ROBOT MAN</small></div></div>
+ <button class="newchat" id="newChat">＋ &nbsp; New Chat</button>
+ <div class="side-label">AI PROVIDERS</div>
+ <div class="providers">
+  <div class="provider active"><i class="dot"></i> Smart Router <em>ACTIVE</em></div>
+  <div class="provider"><i class="dot"></i> ChatGPT <em>SOON</em></div>
+  <div class="provider"><i class="dot"></i> Gemini <em>READY</em></div>
+  <div class="provider"><i class="dot"></i> Claude <em>SOON</em></div>
+  <div class="provider"><i class="dot"></i> Grok <em>SOON</em></div>
+  <div class="provider"><i class="dot"></i> DeepSeek <em>SOON</em></div>
+ </div>
+ <div class="side-bottom"><div class="status"><i class="green" id="statusDot"></i><span id="statusText">Checking connection...</span></div><div>ARM Alpha · Free to use</div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menu">☰</button><div class="top-title">Workspace <span>AI chat</span></div></div><div class="model">✦ &nbsp; Smart Router</div></header>
+ <section class="workspace" id="workspace">
+  <div class="welcome" id="welcome"><div class="orb">A</div><h1>Your ideas.<br><span class="gradient">Powered by intelligence.</span></h1><p>Meet ARM — one place to think, create, learn, and explore with AI.</p>
+   <div class="suggestions">
+    <button class="suggestion" data-prompt="Explain a difficult topic in a simple way."><b>✧ Learn something</b><small>Make a difficult topic easy to understand</small></button>
+    <button class="suggestion" data-prompt="Help me brainstorm creative ideas for a project."><b>◇ Get creative</b><small>Brainstorm ideas and explore possibilities</small></button>
+    <button class="suggestion" data-prompt="Help me write or improve something."><b>⌁ Write something</b><small>Draft, rewrite, and polish your words</small></button>
+    <button class="suggestion" data-prompt="Help me solve a problem step by step."><b>⌘ Solve a problem</b><small>Work through a challenge together</small></button>
+   </div>
+  </div>
+  <div class="chatlog" id="chatlog"></div>
+ </section>
+ <div class="composer-wrap"><div class="composer"><textarea id="prompt" rows="1" placeholder="Message ARM..."></textarea><button class="send" id="send" title="Send">➤</button></div><div class="hint">ARM can make mistakes. Check important information.</div></div>
+</main></div>
+<script>
+const promptBox=document.getElementById('prompt'),sendBtn=document.getElementById('send'),chatlog=document.getElementById('chatlog'),welcome=document.getElementById('welcome'),workspace=document.getElementById('workspace');
+async function health(){try{let r=await fetch('/api/health');let d=await r.json();document.getElementById('statusText').textContent=d.mode==='gemini'?'Gemini connected':'Demo mode';document.getElementById('statusDot').style.background=d.mode==='gemini'?'#35d69a':'#e5ad52'}catch{document.getElementById('statusText').textContent='Server not connected';document.getElementById('statusDot').style.background='#e56b6b'}}
+function addMessage(role,text){welcome.style.display='none';let el=document.createElement('div');el.className='message '+role;let who=document.createElement('div');who.className='who';who.textContent=role==='user'?'YOU':'ARM';let body=document.createElement('div');body.textContent=text;el.append(who,body);chatlog.append(el);workspace.scrollTop=workspace.scrollHeight;return body}
+async function send(){let text=promptBox.value.trim();if(!text||sendBtn.disabled)return;promptBox.value='';promptBox.style.height='42px';addMessage('user',text);let answer=addMessage('assistant','Thinking...');sendBtn.disabled=true;try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});let d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');answer.textContent=d.reply+(d.demo?'\\n\\n(Demo response — connect Gemini to enable live AI.)':'')}catch(e){answer.textContent='I could not reach the ARM server. Make sure the backend is running.\\n'+e.message}finally{sendBtn.disabled=false;promptBox.focus();workspace.scrollTop=workspace.scrollHeight}}
+sendBtn.addEventListener('click',send);promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});promptBox.addEventListener('input',()=>{promptBox.style.height='42px';promptBox.style.height=Math.min(promptBox.scrollHeight,150)+'px'});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.prompt;promptBox.focus()}));
+document.getElementById('newChat').onclick=()=>{chatlog.innerHTML='';welcome.style.display='block';promptBox.value='';document.getElementById('sidebar').classList.remove('open')};
+document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');health();
+</script></body></html>
